@@ -97,10 +97,11 @@ for (const style of Object.keys(STYLES)) {
       const scale = new Set([...SCALES.major, ...SCALES.harmonic, ...SCALES.melodic, ...SCALES.minor].map(i => (i + key.tonic) % 12))
       let notes = 0, strong = 0, off = 0, prev = []
       const others = Object.entries(song.tracks).filter(([k, tr]) => tr.midi && !/drum|counter/.test(k)).slice(1)
+      const strongBeat = song.meter === '3/4' ? 3 : 2
       for (let x = 0; x < song.length; x += 0.25) {
         const m = lead.midi(x), on = m.filter(n => !prev.includes(n))
         prev = m
-        if (!on.length || x % 2 !== 0) continue
+        if (!on.length || x % strongBeat !== 0) continue
         // the chord around the beat (comping instruments may strike between the beats)
         const ch = new Set([-0.25, 0, 0.25, 0.5, 0.75].flatMap(dx => others.flatMap(([, tr]) => tr.midi(x + dx))).map(pc))
         // (a microtonal slide into a long note — an eighth or a quarter tone below, an eighth of a beat long, taken from the

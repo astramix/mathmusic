@@ -30,6 +30,25 @@ test('in 4/4 nothing changes; a meter is declared and described', () => {
   assert.equal(generate({ style: 'boss', seed: 2, meter: '7/8' }).meta.meter, null)
 })
 
+test('Dark Romance Waltz defaults to bass–chord–chord, and an explicit meter survives regeneration', async () => {
+  const style = 'darkromancewaltz', seed = 3
+  const { source } = generate({ style, seed })
+  const song = await load(source)
+  assert.equal(song.meter, '3/4')
+  const beat = song.sections[1][0]
+  const { bass, waltzkeys } = song.tracks
+  assert.deepEqual([0, 1, 2].map(i => bass.midi(beat + i).length > 0), [true, false, false])
+  assert.deepEqual([0, 1, 2].map(i => waltzkeys.midi(beat + i).length > 0), [false, true, true])
+
+  assert.equal((await load(generate({ style: 'darkromance', seed }).source)).meter, undefined)
+  for (const meter of ['4/4', '5/4']) {
+    const result = generate({ style, seed, meter })
+    const saved = await load(result.source)
+    assert.equal(saved.generator.meter, meter)
+    assert.equal(generate(saved.generator).source, result.source)
+  }
+})
+
 for (const meter of Object.keys(METERS)) {
   test(`${meter}: chords on the bar lines, the score adds up, it renders`, async () => {
     for (const style of ['lofi', 'classical']) {

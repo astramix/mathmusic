@@ -13,9 +13,9 @@ Open a source file only to change it or when something here is unclear.
   Long songs take 10–60 s: use `timeout: 600000`.
   `--master [-14]` also writes mix-mastered.wav (src/master.js to that LUFS, −1 dBTP) and prints its loudness.
 - Check the picture: Read `out/<name>/graph.png`.
-- `npm test` (≈ 20 min now — 64 styles × 3 renders in one process; run it in the background, and for a change in one style
+- `npm test` (≈ 20 min now — 66 styles × 3 renders in one process; run it in the background, and for a change in one style
   `node --test --test-name-pattern="<style>|families|valid code" test/generate.test.js` + formulas, project, library, build): every song renders with no NaN and no `hot?` (quiet? = warning),
-  the generator (64 styles × 3 seeds — 47 of the first generation and 17 «2» —: loads, renders, lead on its chords (a microtonal slide into a note counts as that note); every style in one family; 20 seeds of every style parse), formulas (test/formulas.test.js: every formula — instruments, songs/, the generator — parses in KaTeX), instruments (test/instruments.test.js: the plucked strings, the electric bass and the funk guitar in tune to 2 ¢), counterpoint (test/fugue.test.js: fugues in 8 keys and 4 church modes break no rule),
+  the generator (66 styles × 3 seeds — 49 original style entries and 17 «2» —: loads, renders, lead on its chords (a microtonal slide into a note counts as that note); every style in one family; 20 seeds of every style parse), formulas (test/formulas.test.js: every formula — instruments, songs/, the generator — parses in KaTeX), instruments (test/instruments.test.js: the plucked strings, the electric bass and the funk guitar in tune to 2 ¢), counterpoint (test/fugue.test.js: fugues in 8 keys and 4 church modes break no rule),
   maqam (test/maqam.test.js: every note in its maqam, the oud and qanun tuned to the cent on a quarter tone),
   raga (test/raga.test.js: the raga's notes, aroha up / avaroha down, tihais on the sam, the shrutis),
   gamelan (test/gamelan.test.js: pitches of the measured laras to the cent, colotomy, irama II, the ombak),
@@ -477,12 +477,12 @@ others' dice untouched — each draws its own rng) a seed gives byte for byte th
 **Families** (`STYLE_FAMILIES`, the menus' order, most finished first; `STYLE_LIST` follows it, `styleGroups(keep)` for menus/optgroups,
 `familyOf(id)`): ⚔️ Арена (boss jbattle fight) · 🎮 Игровой (factory factorycave factorydanger darkecho prime artifact brinstar) · 🕹️ Ретро-игры
 (zunpet oldzun podskazka chiptune) · ⚡ Неоновый танцпол (edm hardstyle synthwave) · 🌃 Андеграунд (phonk breakcore babushka) · 📻 Радиоволна
-(disco kawaii) · 🎬 Большой экран (epic ishope nordic magma) · 🏛️ Концертный зал (romantic classical fugue organ) · 🌙 После полуночи (jazz bossa lofi) ·
+(disco kawaii) · 🎬 Большой экран (epic ishope nordic magma) · 🏛️ Концертный зал (romantic darkromance darkromancewaltz classical fugue organ) · 🌙 После полуночи (jazz bossa lofi) ·
 🌌 Невесомость (ambient space nightstorm) · 🌍 Голоса Земли (celtic maqam raga gamelan) · 🌐 Интернет-легенды (montagem velora xperror keygen) · ⚖️ По ту сторону (heaven hell) · 🎈 Разное (meow).
 A new style goes into a family (test/generate.test.js checks every style is in exactly one).
 Styles (`STYLES`): lofi bossa chiptune synthwave classical romantic jbattle kawaii space meow boss fugue organ maqam raga gamelan jazz celtic ambient
 edm disco epic factory factorycave factorydanger darkecho ishope prime nordic artifact zunpet oldzun fight babushka podskazka hardstyle phonk
-breakcore brinstar montagem velora xperror keygen nightstorm heaven hell magma — each: tempo/keys, forms
+breakcore brinstar montagem velora xperror keygen nightstorm heaven hell magma darkromance darkromancewaltz — each: tempo/keys, forms
 (sections with roles intro/theme/themeB/bridge/solo/break/final/outro (+ build, trade) + energy), its theme list,
 instruments per role (lead, lead2, chords, bass, pad, arp, texture), drum grooves as 16-step strings,
 comping and bass patterns. Themes come from `MELODIES` (melodies of the songs here, each with its own
@@ -892,6 +892,9 @@ the song's notes; I searched the web for the originals' facts, not their scores)
   cello2 / oboe2 / clarinet2, stringchords / nocturne2 (a rolled grand), PADS.windpad, harp2, KITS.orch2), **kawaii2** (148–176:
   LEADS.jvocal, popkeys, popbass, stringpad, KITS.jpop2, forms intro – A-melo – B-melo (build) – sabi – … – last sabi a semitone up;
   Hikari no Melody on IV – V – iii – vi, Kaerimichi).
+- v2-dark-romance.js — **darkromance** (68–80 BPM, minor, 4/4): a cello or violin over rolled felt-piano chords, bowed bass, harp, choir or strings and tuned timpani. Themes A Vow at Dusk, Silver Reliquary and The Night Vigil use minor cadences.
+  **darkromancewaltz** (132–156 quarter-note BPM, 3/4): pizzicato on beat one, piano chords on beats two and three, sustained strings, celesta and a violin or cello melody. Its themes are The Velvet Masque, An Empty Mirror and The Last Rose.
+  Both return to their theme at its original speed in the coda. The generation dialog defaults to the selected style's meter. An explicit 4/4 choice is kept when regenerating a song from a style with a meter default.
 Example songs (one a style or kind, rendered): neon-dojo (fight2), chozo-ruins (prime2), sunken-lair (brinstar2), faithful-night
 (zunpet2), mystic-square (oldzun2), cool-heart / lost-puzzle / dazzling-spaghetti (podskazka2: bones / glamour / waterfall),
 distant-drive (synthwave2), silent-tunnel (phonk2), pale-angel (breakcore2), burning-legion (epic2), final-wall (ishope2),
@@ -979,6 +982,10 @@ the bass (a ø7 has a diminished fifth), no clicks; declare `key` in every song.
 | oni-matsuri | jbattle: festival fight | 136 | D (yo)→Bm→E | 2 min, yo scale + sus chords, Euclidean taiko E(5,16)/E(7,16)/E(11,16) and E(5,12) (3:4), kane, hyoshigi, kotsuzumi + shouts, timpani bass |
 | shogun-requiem | jbattle: epic, half time ↔ full | 168 | Cm→Dm→D | 2 min, in-scale + ♭II, male chant choir, biwa, 7/4 koto stretto K₂ = K₁(x − 3/2) − 12, chorale, boom kick, Picardy end |
 | eternal-fugue | generated organ (seed 1) | 65 | Cm | prelude i – iv – V7 – i – VI – iiø7 – V7 … – V7 on the plenum over the pedal, canon on gedackt and flute 4′, fugue on the principals, mixture and posaune in the stretto |
+| crimson-nocturne | generated darkromance (seed 1) | 72 | Cm | cello, choir, harp and rolled felt-piano chords |
+| silver-nocturne | generated darkromance (seed 3) | 68 | Fm | violin with a felt-piano answer, bowed bass and timpani |
+| ivory-dance | generated darkromancewaltz (seed 1) | 140 | Cm | violin and oboe over pizzicato and two piano chords per bar |
+| winter-dance | generated darkromancewaltz (seed 3) | 132 | Fm | cello and oboe, celesta in the bridge and the returning waltz theme |
 | fughetta-serena | generated fugue (seed 1) | 66 | Cm | canon at the octave (flute/oboe/bassoon), 3-voice fugue: tonal answer, invertible CS, sequences, stretto, Picardy coda |
 | bahr-al-layl | generated maqam (seed 2, bayati) | 101 | D bayati | quarter tones (E𝄳), taqsims of oud and ney, tahwil to Hijaz, takht heterophony, maqsum |
 | nadi-swar | generated raga (seed 1) | 88 | D (Sa) bhairav | alap → jor → gat → antara → taans → jhala, shrutis 256/243 & 128/81, andolan, tihais |

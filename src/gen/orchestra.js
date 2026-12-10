@@ -328,7 +328,7 @@ KITS.orchestral = o => {
     return x => {
       const h = lastHit(x, 'timp'), c = chordAt(x)
       if (h && h.τ < 0.05 && fire(x - h.τ)) p.hit(hz((c ? c[2] : 38) + ((c ? c[2] : 38) < 41 ? 12 : 0) - 60, C4), h.vel)
-      return verb(...pan(0.26 * p(), -0.2))
+      return verb(...pan(${round(0.26 * (o.sound?.gain ?? 1))} * p(), -0.2))
     }
   },
 }})()`

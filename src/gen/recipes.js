@@ -1,6 +1,6 @@
 // The recipe tables — LEADS, CHORDS, PADS, BASSES, ARPS, KITS, TEXTURES — with the first styles' instruments and the helpers every recipe uses — a part of the generator (src/generate.js; the map of its parts is at the top of that file).
 import { lane, round } from './util.js'
-import { MT, bassFor, compFor, grooveFor } from './meter.js'
+import { METERS, MT, bassFor, compFor, grooveFor } from './meter.js'
 
 const COUNTER_VOICE = { flute: 'vibes', vibes: 'piano', epiano: 'vibes', pulse: 'pulse12', sawlead: 'pulse12', violin: 'violin', meow: 'meow', bells: 'flute', choir: 'flute', scat: 'flute', piano: 'vibes', marimba: 'vibes', pulse12: 'pulse' }
 
@@ -170,7 +170,7 @@ function chipLead(o, duty, color) {
 }
 
 // comping: hits from the style's pattern [position in bar, velocity, length], by section energy
-const compHit = comp => (MT ? compHitMeter() : `const COMP = ${JSON.stringify(comp)}
+const compHit = (comp, waltz) => (MT ? compHitMeter(waltz) : `const COMP = ${JSON.stringify(comp)}
 const compAt = x => {
   const e = energy(x)
   if (e < 0 || role(x) === 'end') return null
@@ -179,8 +179,9 @@ const compAt = x => {
   return h && { at: floor(x / 4) * 4 + h[0], vel: h[1], d: h[2] }
 }`)
 // the comping of a song in another meter: by its groups of beats (compFor), a list per kind of bar
-const compHitMeter = () => {
-  const lists = MT.bars.map(bm => compFor(bm)), COMP = Object.fromEntries([0, 1, 2, 3].map(e => [e, lists.length > 1 ? lists.map(l => l[e]) : lists[0][e]]))
+const compHitMeter = waltz => {
+  const lists = MT === METERS['3/4'] && waltz ? [waltz] : MT.bars.map(bm => compFor(bm))
+  const COMP = Object.fromEntries([0, 1, 2, 3].map(e => [e, lists.length > 1 ? lists.map(l => l[e]) : lists[0][e]]))
   return `const COMP = ${JSON.stringify(COMP)} // by energy: [beat in the bar, velocity, length]${lists.length > 1 ? ', a list per kind of bar' : ''}
 const compAt = x => {
   const e = energy(x)
@@ -356,7 +357,7 @@ const PADS = {
 
 // bass: the style's line from the chord's root ('R'), fifth, octave, third, or a chromatic approach
 // to the next root ('A'); 'eighths' = octave-jumping eighths; 'octaves' = root/octave bounce
-const bassData = line => (MT ? bassDataMeter(line) : `const BASS_LINE = ${JSON.stringify(line)}
+const bassData = (line, waltz) => (MT ? bassDataMeter(line, waltz) : `const BASS_LINE = ${JSON.stringify(line)}
 const bassAt = x => {
   const c = chordAt(x), e = energy(x)
   if (!c || e < 1 || x >= END - 1) return null
@@ -383,8 +384,8 @@ const bassAt = x => {
   return { n, at: bar + hit[0], d: hit[2] }`}
 }`)
 // the bass in another meter: eighths and octaves fill the bar; a line goes root – octave – … – fifth by the groups
-const bassDataMeter = line => {
-  const lines = MT.bars.map(bassFor)
+const bassDataMeter = (line, waltz) => {
+  const lines = MT === METERS['3/4'] && waltz ? [waltz] : MT.bars.map(bassFor)
   return `const BASS_LINE = ${JSON.stringify(lines.length > 1 ? lines : lines[0])} // [beat in the bar, R / 8 / 5, length], by the meter's groups
 const bassAt = x => {
   const c = chordAt(x), e = energy(x)

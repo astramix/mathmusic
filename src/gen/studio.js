@@ -171,10 +171,10 @@ export const sectionChords = (layers, { color = '#ffc6ff', gain = 1, in: place =
 
 // the chords struck on the style's comping pattern (S.comp): keysComp('grandTone', { roll: seconds between the notes }).
 // low: the bass note an octave under the voicing joins on the bar's first stroke at that level
-export const keysComp = (tone, { color = '#f1e3d3', gain = 1, in: place = 'hall', wet, release = 0.3, life = 6, roll = 0.012, low = 0, soft = 0, echo = 0, formula } = {}) => o => {
+export const keysComp = (tone, { color = '#f1e3d3', gain = 1, in: place = 'hall', wet, release = 0.3, life = 6, roll = 0.012, low = 0, soft = 0, echo = 0, formula, waltz } = {}) => o => {
   o.need('instruments', 'polyWide', ...(/^[A-Za-z_]\w*$/.test(tone) ? [tone] : []))
   return `(() => {
-  ${compHit(o.comp)}
+  ${compHit(o.comp, waltz)}
   return {
   color: '${color}',
   graph: x => { const h = compAt(x), c = chordAt(x); return h && c && x - h.at < 0.35 ? c[3].map(n => ${o.lane[0]} + (n - 48) / 20) : null },
@@ -243,10 +243,10 @@ export const bowedBass = ({ color = '#7f5539', gain = 1, in: place = 'hall', wet
 }})()`
 }
 // a struck or plucked bass: a tone for poly on the bass line (the piano's low strings, a plucked double bass…)
-export const tonedBass = (tone, { color = '#8d6e63', gain = 1, in: place = 'room', wet, cut = 0.92, release = 0.12, life = 4, formula } = {}) => o => {
+export const tonedBass = (tone, { color = '#8d6e63', gain = 1, in: place = 'room', wet, cut = 0.92, release = 0.12, life = 4, formula, waltz } = {}) => o => {
   o.need('instruments', ...(/^[A-Za-z_]\w*$/.test(tone) ? [tone] : []))
   return `(() => {
-  ${bassData(o.line)}
+  ${bassData(o.line, waltz)}
   return {
   color: '${color}',
   graph: x => (bassAt(x) ? ${o.lane[0]} + (bassAt(x).n - 28) / 24 : null),

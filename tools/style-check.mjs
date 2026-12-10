@@ -29,11 +29,12 @@ for (const seed of seeds) {
   fs.writeFileSync(fileOf(seed), source.replace(/(['"])\.\.\/src\//g, '$1../../src/'))
   const song = (await import(pathToFileURL(fileOf(seed)).href)).default
   const lead = Object.values(song.tracks)[0], others = Object.entries(song.tracks).filter(([k, tr]) => tr.midi && !/drum|counter/.test(k)).slice(1)
+  const strongBeat = song.meter === '3/4' ? 3 : 2
   let notes = 0, strong = 0, prev = []
   for (let x = 0; x < song.length; x += 0.25) {
     const m = lead.midi(x), on = m.filter(n => !prev.includes(n))
     prev = m
-    if (!on.length || x % 2 !== 0) continue
+    if (!on.length || x % strongBeat !== 0) continue
     const ch = new Set([-0.25, 0, 0.25, 0.5, 0.75].flatMap(dx => others.flatMap(([, tr]) => tr.midi(x + dx))).map(pc)), after = lead.midi(x + 0.13)
     for (const o of on) { const n = after.find(a => a !== o && Math.abs(a - o) <= 0.5 + 1e-9) ?? o; notes++; if (ch.size && !ch.has(pc(n))) strong++ }
   }

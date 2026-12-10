@@ -3,12 +3,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import * as acorn from '../viz/vendor/acorn.min.mjs'
 import { build } from '../viz/build.js'
 
 test('MathMusic Live.html builds with every song and module', async () => {
-  const out = await build({ quiet: true })
+  const dir = path.resolve('out', '_test_build')
+  fs.mkdirSync(dir, { recursive: true })
+  const out = await build({ quiet: true, mine: false, out: path.join(dir, 'MathMusic Live.html') })
   const html = fs.readFileSync(out, 'utf8')
   for (const f of fs.readdirSync('songs').filter(f => f.endsWith('.js'))) assert.ok(html.includes(`"${f.slice(0, -3)}":`), f)
   for (const f of fs.readdirSync('viz/app')) assert.ok(html.includes(`"${f}":`), f)

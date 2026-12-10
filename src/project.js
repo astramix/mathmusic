@@ -682,7 +682,7 @@ const BY_NAME = [
   [/magmaarp/i, 'kantele'], [/seraph/i, 'seraph'], [/angelchoir|abyss/i, 'angelchoir'], [/damned/i, 'malechoir'], [/hellbell/i, 'hellbell'], [/halobell/i, 'halobell'], [/glint|\bdew\b|embers/i, 'glint'],
   [/growl/i, 'growl'], [/fretless/i, 'fretless'], [/panpipe/i, 'panpipe'], [/slap|zunbass|snesbass/i, 'slapbass'], [/reese|acid|hardbass|fmbass/i, 'synthbass'], [/metalbass/i, 'metalbass'], [/clubbass/i, 'clubbass'], [/seqbass/i, 'seqbass'], [/rbass|808|sub/i, 'sub808'], [/chiptri|triangle/i, 'chiptri'], [/octbass|warmbass|synth ?bass/i, 'synthbass'], [/upright|walking|contrabass|violone/i, 'upright'],
   [/cello|cellolead/i, 'cello'], [/bassoon/i, 'bassoon'], [/timp/i, 'timpani'], [/drone|pedal/i, 'organ'],
-  [/rhodes|epiano/i, 'epiano'], [/harpsichord|continuo|alberti|prelude/i, 'harpsichord'], [/organ/i, 'organ'], [/nocturne|piano/i, 'piano'],
+  [/rhodes|epiano/i, 'epiano'], [/harpsichord|continuo|alberti|prelude/i, 'harpsichord'], [/organ/i, 'organ'], [/nocturne|piano|romancekeys|waltzkeys/i, 'piano'],
   [/celesta/i, 'celesta'], [/vibes/i, 'vibes'], [/marimba/i, 'marimba'], [/bell|glass|bonang|peking/i, 'bells'], [/saron|demung/i, 'saron'], [/kenong|kempul/i, 'kenong'], [/gong/i, 'gong'],
   [/cowbell/i, 'cowbell'], [/steel ?pan/i, 'steelpan'], [/bayan|accordion/i, 'bayan'], [/balalaika/i, 'guitar'], [/gusli/i, 'harp'], [/zhaleika/i, 'oboe'],
   [/zunpet/i, 'trumpet'], [/snesbrass|fmbrass/i, 'brass'], [/musicbox/i, 'celesta'], [/fmlead|\bssg/i, 'chip'], [/stabs|gatesaw/i, 'sawchords'], [/zunpiano|fmepiano/i, 'piano'],
@@ -696,6 +696,7 @@ const BY_NAME = [
 // (a part named just "bass": a double bass in the acoustic styles, a synth bass in the electronic ones, the NES triangle in chiptune,
 // the style's own bass where it has one)
 const STYLE_BASS = { chiptune: 'chiptri', edm: 'clubbass', disco: 'slapbass', factory: 'seqbass', factorycave: 'seqbass', factorydanger: 'seqbass', ishope: 'metalbass', prime: 'seqbass', darkecho: 'cello', nordic: 'cello',
+  darkromance: 'cello',
   artifact: 'seqbass', brinstar: 'fretless', heaven: 'sub808', hell: 'synthbass', magma: 'cello', zunpet: 'slapbass', oldzun: 'synthbass', fight: 'synthbass', babushka: 'synthbass', podskazka: 'slapbass', hardstyle: 'sub808', phonk: 'sub808', breakcore: 'synthbass' }
 const ELECTRONIC = /^(synthwave|boss|hardstyle|dnb|phonk|space|kawaii|jbattle|gothic|minimal|meow|fight|babushka|breakcore|oldzun)$/
 // fallback: what a name nothing matches gets (null: "don't know")

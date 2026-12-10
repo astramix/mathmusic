@@ -245,8 +245,9 @@ function dialog() {
   const micro = seg([['', 'нет'], ['quarter', '¼ тона'], ['eighth', '⅛ тона']], last.micro ?? '', v => (last.micro = v || null))
   const mods = h('input', { type: 'checkbox', checked: last.modulations ?? true })
   const meterSel = h('select')
-  for (const [id, label] of METER_LIST) meterSel.append(new Option(label, id))
-  meterSel.value = last.meter ?? '4/4'
+  meterSel.append(new Option('авто — из стиля', ''))
+  for (const [id, label] of METER_LIST) meterSel.append(new Option(id === '4/4' ? id : label, id))
+  meterSel.value = last.meter ?? ''
   const bpm = h('input', { type: 'number', min: 40, max: 220, placeholder: 'авто', value: last.bpm ?? '', style: 'width:90px' })
   const length = seg([['short', '≈ 1.5 мин'], ['normal', '≈ 2.5 мин'], ['long', '≈ 3.5 мин']], last.length, v => (last.length = v))
   const seed = h('input', { type: 'number', min: 1, value: newSeed(), style: 'width:110px' })
@@ -281,7 +282,7 @@ function dialog() {
   modal('🎲 Новая песня', box, [{ label: 'Отмена' }, {
     label: 'Сочинить', primary: true, action: () => {
       const sources = srcBoxes.filter(s => s[1].checked).map(s => s[0])
-      last = { style: style.value, length: length.value, key: key.value || null, mode: mode.value || null, bpm: +bpm.value || null, sources: sources.length === songs.length ? null : sources, temperament: temper.value || null, micro: last.micro || null, modulations: mods.checked, meter: meterSel.value === '4/4' ? null : meterSel.value }
+      last = { style: style.value, length: length.value, key: key.value || null, mode: mode.value || null, bpm: +bpm.value || null, sources: sources.length === songs.length ? null : sources, temperament: temper.value || null, micro: last.micro || null, modulations: mods.checked, meter: meterSel.value || null }
       remember()
       create({ style: last.style, key: last.key ?? null, mode: last.mode ?? null, bpm: last.bpm ?? undefined, seed: +seed.value || newSeed(), sources: last.sources ?? undefined, length: last.length, temperament: last.temperament, micro: last.micro, modulations: last.modulations, meter: last.meter ?? undefined })
     },

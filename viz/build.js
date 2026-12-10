@@ -19,7 +19,7 @@ const jsIn = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith(
 
 // mine: false leaves my_songs/ and generated/ out (MathMusic.exe reads the folders itself, and the page you hand out
 // shouldn't carry your songs)
-export async function build({ quiet = false, mine: withMine = true } = {}) {
+export async function build({ quiet = false, mine: withMine = true, out = path.join(ROOT, 'MathMusic Live.html') } = {}) {
   const songs = Object.fromEntries(jsIn('songs').map(f => [f.slice(0, -3), text(`songs/${f}`)]))
   const formulas = (await import(pathToFileURL(path.join(ROOT, 'viz/formulas.js')).href + `?${Date.now()}`)).default
   // my_songs/: shown at once; the page reads the folder itself again once it may (viz/app/library.js)
@@ -72,7 +72,6 @@ export async function build({ quiet = false, mine: withMine = true } = {}) {
     .replace('/*__VENDOR_JS__*/', () => vendorJs)
     .replace('/*__SRC__*/null', () => safe(JSON.stringify(SRC)))
     .replace('/*__APP__*/null', () => safe(JSON.stringify(APP)))
-  const out = path.join(ROOT, 'MathMusic Live.html')
   fs.writeFileSync(out, html)
   if (!quiet) console.log(`visualiser → ${out} (${Object.keys(songs).length} songs + ${Object.keys(mine).length} in my_songs + ${Object.keys(gen).length} in generated, ${(html.length / 1e6).toFixed(1)} MB)`)
   return out
